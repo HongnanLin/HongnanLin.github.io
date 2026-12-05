@@ -1,168 +1,117 @@
 # -*- coding: utf-8 -*-
 """
-一个使用标准 LaTeX (article 类) 生成 PDF 简历的 Python 脚本。
-此版本无需安装额外的 'AltaCV' 等模板，兼容性更好。
-
-如何运行:
-1. 确保你的电脑上安装了 LaTeX 发行版 (如 TeX Live, MiKTeX)。
-2. 确保 `xelatex` 命令可以在你的终端中运行。
-3. 运行此脚本: python create_resume.py
-4. 一个名为 'Hongnan_Lin_Resume_LaTeX.pdf' 的文件将会被创建。
+使用标准 LaTeX (article + xeCJK + Noto Sans CJK SC) 编译林泓楠最新个人简历 resume.pdf。
+运行:
+    PATH="/home/lab345/mnt4T/lhn/texlive/2025/bin/x86_64-linux:$PATH" python3 create_latex_resume.py
 """
-import subprocess
 import os
+import subprocess
 
-# --- LaTeX 模板和内容 ---
-# 使用标准的 article 类，兼容性极佳
 latex_template = r"""
 \documentclass[10pt,a4paper]{article}
 
-% --- 基础包和页面设置 ---
 \usepackage{geometry}
 \usepackage{fontspec}
 \usepackage{xeCJK}
-\usepackage{hyperref} % 用于创建可点击的链接
-\usepackage[T1]{fontenc}
-\usepackage{titlesec} % 用于自定义节标题
+\usepackage[colorlinks=true,urlcolor=blue!70!black]{hyperref}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{xcolor}
 
-% 设置页面边距
-\geometry{a4paper, margin=0.8in}
+\geometry{a4paper, left=0.72in, right=0.72in, top=0.65in, bottom=0.65in}
 
-% --- 字体设置 ---
-% 设置英文字体 (Carlito/Calibri 是常见的无衬线字体)
-\setmainfont{Carlito}
-% 设置中文字体 (KaiTi 是 Windows 自带的标楷体, HeiTi (黑体) 也是不错的选择)
-\setCJKmainfont{KaiTi}
+\setmainfont{DejaVu Sans}
+\setCJKmainfont{Noto Sans CJK SC}
 
-% --- 自定义格式 ---
-% 移除页码
 \pagestyle{empty}
+\definecolor{navy}{HTML}{1D4ED8}
 
-% 自定义节标题格式，使其更紧凑
-\titlespacing*{\section}{0pt}{1.5ex}{1ex}
-\titlespacing*{\subsection}{0pt}{1ex}{0.5ex}
-\titleformat{\section}{\Large\scshape\raggedright}{\thesection}{1em}{}[\titlerule]
+\titlespacing*{\section}{0pt}{1.3ex}{0.6ex}
+\titlespacing*{\subsection}{0pt}{0.8ex}{0.2ex}
+\titleformat{\section}{\large\bfseries\color{navy}}{}{0em}{}[\color{navy!40}\titlerule]
+\titleformat{\subsection}{\normalsize\bfseries}{}{0em}{}
 
-% --- 文档开始 ---
 \begin{document}
 
-% --- 页眉：姓名和联系信息 ---
 \begin{center}
-    {\Huge\bfseries 林泓楠 (Hongnan Lin)}
-    \vspace{4pt}
-    
-    \rule{\textwidth}{0.4pt}
-    \vspace{2pt}
-    
-    Email: \href{mailto:hongnanlin390@gmail.com}{hongnanlin390@gmail.com} \quad | \quad 
-    GitHub: \href{https://github.com/LinLoveZyt}{github.com/LinLoveZyt} \quad | \quad 
-    Edu Email: \href{mailto:202430580649@mail.scut.edu.cn}{202430580649@mail.scut.edu.cn}
-    
-    \rule{\textwidth}{0.4pt}
+    {\LARGE\bfseries 林泓楠 \ (Hongnan Lin)}\\[5pt]
+    {\footnotesize
+    Email: \href{mailto:hongnanlin390@gmail.com}{hongnanlin390@gmail.com} \ $|$ \
+    SCUT: \href{mailto:202430580649@mail.scut.edu.cn}{202430580649@mail.scut.edu.cn} \ $|$ \
+    GitHub: \href{https://github.com/HongnanLin}{github.com/HongnanLin} \ $|$ \
+    Web: \href{https://hongnanlin.github.io/}{hongnanlin.github.io}
+    }
 \end{center}
 
-% --- 个人简介 ---
-\section*{个人简介 (Summary)}
-华南理工大学计算机科学拔尖班大一（准大二）学生。对通过代码将创意变为现实充满热情。具备三维重建 (NeRFs/3DGS)、视频理解 (DETR/LVLM) 的学习经历，并独立开发过多个多智能体系统项目，拥有扎实的编程基础和快速学习能力。
-
-% --- 项目经历 ---
-\section*{项目经历 (Projects)}
-\subsection*{Auto\_Arxiv \hfill \textit{独立开发}}
-\begin{itemize}
-    \setlength\itemsep{0em} % 减少列表项间距
-    \item 开发了一个多智能体科研助手，可自动追踪、总结和归类 arXiv 上的最新论文。
-    \item 实现了基于个性化需求生成调研报告的功能，并构建本地知识库以支持科研问答。
-    \item \textbf{技术栈:} Python, Multi-Agent, LangChain, Ollama
-\end{itemize}
-
-\subsection*{Study\_Chicken \hfill \textit{独立开发 (进行中)}}
-\begin{itemize}
-    \setlength\itemsep{0em}
-    \item 设计并开发一个在线番茄钟，集成基于图像感知的深度学习算法，实时分析用户学习专注度。
-    \item \textbf{技术栈:} Python, Deep Learning, ResNet50, Computer Vision
-\end{itemize}
-
-\subsection*{MathSolver \hfill \textit{独立开发 (竞赛项目)}}
-\begin{itemize}
-    \setlength\itemsep{0em}
-    \item 构建了一个基于 Python 工具增强的多智能体系统，旨在协作解决复杂的数学问题。(注：项目细节因参与比赛暂不公开)
-    \item \textbf{技术栈:} Python, Multi-Agent, Tool Enhancement
-\end{itemize}
-
-% --- 专业技能 ---
-\section*{专业技能 (Skills)}
-\begin{itemize}
-    \setlength\itemsep{0em}
-    \item \textbf{编程语言与框架:} Python (PyTorch, LangChain), C++, Kotlin
-    \item \textbf{工具与平台:} Docker, Git, GitHub
-    \item \textbf{专业领域:} 多智能体系统 (Multi-Agent Systems), 深度学习 (Deep Learning), 计算机视觉 (Computer Vision)
-\end{itemize}
-
-% --- 教育背景 ---
 \section*{教育背景 (Education)}
-\textbf{华南理工大学 (South China University of Technology)} \hfill \textbf{2024 - 至今} \\
-计算机科学与工程学院 | 计算机科学拔尖基地班
+\textbf{华南理工大学 (South China University of Technology, SCUT)} \hfill {\small\textbf{2024.09 -- 至今（预计 2028 毕业）}}\\
+计算机科学与工程学院 \ $|$ \ 计算机科学拔尖基地班（本科在读）
+
+\section*{研究兴趣 (Research Interests)}
+多模态大语言模型（MLLMs）与视频时序定位（Video Temporal Grounding）；冻结大模型注意力机制分析与 KV-Cache 高效推理；双耳声源空间定位与音频感知；多智能体自主科研基础设施。
+
+\section*{研究经历 (Research Experience)}
+\subsection*{冻结多模态大模型注意力探针与免训练视频定位 \hfill {\normalfont\small\itshape 核心研究者（顶会/期刊论文在审与撰稿中）}}
+\begin{itemize}[leftmargin=1.3em, itemsep=1.5pt, topsep=2pt]
+    \item 诊断标准视频优先服务下的因果掩码不对称性与高维残差信号淹没机制，并通过真实提示反序与分层隔离换题反事实实验给出因果验证。
+    \item 设计端到端全头单纯形注意力读取与免微调视频时序定位方法，在不更新十亿级 MLLM 骨干权重并保持视频 KV-Cache 复用的前提下显著提升定位精度与低数据样本效率。
+\end{itemize}
+
+\subsection*{高效双耳声源空间定位与多声源感知 \hfill {\normalfont\small\itshape 核心研究者（IEEE 音频领域期刊论文在审）}}
+\begin{itemize}[leftmargin=1.3em, itemsep=1.5pt, topsep=2pt]
+    \item 研究因子化训练缓存与静态/动态双耳声学空间定位方法，建立严谨的可复现实验与泛化评测流程。
+\end{itemize}
+
+\subsection*{Research Atlas：多智能体统一科研基础设施 \hfill {\normalfont\small\itshape 系统架构与主开发}}
+\begin{itemize}[leftmargin=1.3em, itemsep=1.5pt, topsep=2pt]
+    \item 构建面向实验型 AI 科研的多智能体协同平台，集成论文知识库、实验全生命周期账本、加密防泄漏封存测试闸门、长训练自动监控与跨模型盲审把关。
+\end{itemize}
+
+\section*{开源与工程项目 (Selected Projects)}
+\subsection*{Auto\_Arxiv \ {\normalfont\small(\href{https://github.com/HongnanLin/auto_arxiv}{github.com/HongnanLin/auto\_arxiv})} \hfill {\normalfont\small\itshape 独立开发}}
+\begin{itemize}[leftmargin=1.3em, itemsep=1.5pt, topsep=2pt]
+    \item 多智能体科研文献助手，实现个性化 arXiv 论文追踪、精读摘要、调研报告生成与本地 RAG 知识库问答（Python, LangChain, Multi-Agent）。
+\end{itemize}
+
+\subsection*{Auto-Programmer \ {\normalfont\small(\href{https://github.com/HongnanLin/Auto-Programmer}{github.com/HongnanLin/Auto-Programmer})} \hfill {\normalfont\small\itshape 独立开发}}
+\begin{itemize}[leftmargin=1.3em, itemsep=1.5pt, topsep=2pt]
+    \item 端到端 AI 自主软件工程框架，自动化完成需求澄清、架构规划、代码编写、测试验证与迭代调试闭环。
+\end{itemize}
+
+\subsection*{Study\_System \ {\normalfont\small(\href{https://github.com/HongnanLin/study_system}{github.com/HongnanLin/study\_system})} \hfill {\normalfont\small\itshape 独立开发}}
+\begin{itemize}[leftmargin=1.3em, itemsep=1.5pt, topsep=2pt]
+    \item 集成视觉深度学习（ResNet50）的实时学习专注度感知与智能番茄钟分析系统。
+\end{itemize}
+
+\section*{专业技能 (Technical Skills)}
+\begin{itemize}[leftmargin=1.3em, itemsep=1.5pt, topsep=2pt]
+    \item \textbf{语言与框架：} Python (PyTorch, HuggingFace Transformers, LangChain, NumPy/SciPy), C++, Kotlin, LaTeX, Typst
+    \item \textbf{研究与系统：} Qwen-VL 等多模态大模型、视频时序定位（DETR / Attention Probing）、KV-Cache 优化、双耳空间音频、多智能体编排
+    \item \textbf{工程环境：} Linux / CUDA 多卡训练与性能剖析、Docker、Git \& GitHub、严格封存评测与统计学检验
+\end{itemize}
 
 \end{document}
 """
 
-def create_latex_resume():
-    """
-    Generates a .tex file and compiles it into a PDF using xelatex.
-    """
-    tex_filename = "resume"
-    pdf_filename = "Hongnan_Lin_Resume_LaTeX.pdf"
-    
-    # Write the .tex file using utf-8 encoding
-    try:
-        with open(f"{tex_filename}.tex", "w", encoding="utf-8") as f:
-            f.write(latex_template)
-        print(f"✅ 成功写入 '{tex_filename}.tex' 文件。")
-    except IOError as e:
-        print(f"❌ 写入 .tex 文件时出错: {e}")
-        return
 
-    # Compile twice to ensure all references and formats are correct
-    print("🚀 开始使用 xelatex 编译 PDF...")
+def create_latex_resume():
+    tex_filename = "resume"
+    pdf_filename = "resume.pdf"
+    with open(f"{tex_filename}.tex", "w", encoding="utf-8") as f:
+        f.write(latex_template)
     for i in range(2):
-        print(f"  -> 编译第 {i+1} 次...")
-        try:
-            process = subprocess.run(
-                ["xelatex", "-interaction=nonstopmode", f"{tex_filename}.tex"],
-                capture_output=True, text=True, encoding="utf-8"
-            )
-            if process.returncode != 0:
-                print(f"❌ 编译第 {i+1} 次失败。")
-                print("--- LaTeX 错误日志 ---")
-                # Only print the last few lines of the log for brevity
-                log_lines = process.stdout.splitlines()
-                for line in log_lines[-15:]:
-                    print(line)
-                print("----------------------")
-                print("请检查你的 LaTeX 环境和 'resume.log' 文件以获取详细错误信息。")
-                return
-        except FileNotFoundError:
-            print("❌ 命令 'xelatex' 未找到。")
-            print("请确保你的 LaTeX 发行版 (TeX Live, MiKTeX) 已安装并已添加到系统的 PATH 环境变量中。")
-            return
-        except Exception as e:
-            print(f"❌ 编译过程中发生未知错误: {e}")
-            return
-    
-    print(f"✅ 编译成功！PDF 文件已生成: '{pdf_filename}'")
-    
-    # Clean up auxiliary files
-    print("🧹 正在清理临时文件...")
-    extensions_to_clean = ["aux", "log", "out", "tex"]
-    try:
-        if os.path.exists(f"{tex_filename}.pdf"):
-            os.rename(f"{tex_filename}.pdf", pdf_filename) # Rename
-        for ext in extensions_to_clean:
-            if os.path.exists(f"{tex_filename}.{ext}"):
-                os.remove(f"{tex_filename}.{ext}")
-        print("✨ 清理完成！")
-    except Exception as e:
-        print(f"⚠️ 清理文件时出错 (可忽略): {e}")
+        res = subprocess.run(
+            ["xelatex", "-interaction=nonstopmode", f"{tex_filename}.tex"],
+            capture_output=True, text=True, encoding="utf-8",
+        )
+        if res.returncode != 0:
+            print(res.stdout[-1500:])
+            raise SystemExit(1)
+    for ext in ["aux", "log", "out", "tex"]:
+        p = f"{tex_filename}.{ext}"
+        if os.path.exists(p):
+            os.remove(p)
+    print(f"Built {pdf_filename} successfully.")
 
 
 if __name__ == "__main__":

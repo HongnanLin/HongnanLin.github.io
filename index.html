@@ -3,94 +3,249 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title data-zh="林泓楠 (Hongnan Lin) - 个人主页" data-en="Hongnan Lin - Personal Homepage">林泓楠 (Hongnan Lin) - 个人主页</title>
+    <title data-zh="林泓楠 (Hongnan Lin) · 个人学术主页" data-en="Hongnan Lin · Academic Homepage">林泓楠 (Hongnan Lin) · 个人学术主页</title>
     <style>
-        /* --- 全局样式 (无变动) --- */
         :root {
-            --primary-color: #0056b3; /* 主题蓝 */
-            --secondary-color: #007bff;/* 亮蓝 */
-            --dark-color: #333; /* 深色文字 */
-            --light-color: #f4f4f4; /* 浅色背景 */
-            --white-color: #fff; /* 白色 */
-            --gray-color: #6c757d; /* 灰色文字 */
-            --border-color: #dee2e6; /* 边框色 */
-            --shadow: 0 4px 8px rgba(0,0,0,0.1); /* 卡片阴影 */
+            --primary: #1d4ed8;
+            --primary-dark: #1e3a8a;
+            --accent: #0d9488;
+            --ink: #0f172a;
+            --muted: #475569;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --border: #e2e8f0;
+            --pill-bg: #eff6ff;
+            --pill-ink: #1e40af;
+            --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+            --shadow-hover: 0 10px 26px rgba(15, 23, 42, 0.10);
         }
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
             margin: 0;
-            padding: 0;
-            background-color: var(--light-color);
-            color: var(--dark-color);
-            line-height: 1.7;
-            transition: background-color 0.3s, color 0.3s;
+            background: var(--bg);
+            color: var(--ink);
+            line-height: 1.72;
         }
-        .container { max-width: 1000px; margin: 0 auto; padding: 20px; }
-        h1, h2, h3 { color: var(--primary-color); margin-top: 0; }
-        h2 { text-align: center; padding-bottom: 20px; margin-bottom: 40px; position: relative; }
-        h2::after { content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 60px; height: 3px; background-color: var(--secondary-color); }
-        a { color: var(--secondary-color); text-decoration: none; transition: color 0.3s ease; }
-        a:hover { color: var(--primary-color); }
-        section { padding: 60px 0; }
-        .navbar { background: var(--white-color); padding: 1rem 2rem; box-shadow: 0 2px 4px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 1000; }
-        .navbar .container { display: flex; justify-content: space-between; align-items: center; padding: 0; }
-        .navbar .logo { font-size: 1.5rem; font-weight: bold; color: var(--primary-color); }
-        .navbar .nav-links { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; }
-        .navbar .nav-links li { margin-left: 20px; }
-        .navbar .nav-links a { font-weight: 500; }
-        #hero { background: var(--white-color); display: flex; align-items: center; justify-content: center; text-align: center; min-height: 80vh; }
-        .hero-content { display: flex; align-items: center; gap: 40px; text-align: left; }
-        .hero-text { max-width: 600px; }
-        .hero-photo { width: 180px; height: 180px; border-radius: 50%; object-fit: cover; border: 5px solid var(--white-color); box-shadow: var(--shadow); }
-        .hero-text h1 { font-size: 3rem; margin-bottom: 10px; }
-        .hero-text .subtitle { font-size: 1.2rem; color: var(--gray-color); margin-bottom: 20px; }
-        .hero-links a { margin-right: 15px; font-size: 1.1rem; }
-        #about { background: var(--white-color); }
-        #about p { max-width: 800px; margin: 0 auto; text-align: center; font-size: 1.1rem; }
-        .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
-        .project-card { background: var(--white-color); border-radius: 8px; box-shadow: var(--shadow); padding: 25px; transition: transform 0.3s ease, box-shadow 0.3s ease; display: flex; flex-direction: column; }
-        .project-card:hover { transform: translateY(-5px); box-shadow: 0 8px 16px rgba(0,0,0,0.1); }
-        .project-card h3 { margin-bottom: 15px; }
-        .project-card p { flex-grow: 1; margin-bottom: 20px; }
-        .project-tags { margin-bottom: 20px; }
-        .tag { display: inline-block; background-color: #e9ecef; color: var(--gray-color); padding: 4px 10px; border-radius: 12px; font-size: 0.8rem; margin-right: 5px; margin-bottom: 5px; }
-        .project-links a { font-weight: bold; }
-        .skills-education-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: flex-start; }
-        #skills .skills-list { list-style: none; padding: 0; }
-        #skills .skills-list li { background: var(--white-color); margin-bottom: 10px; padding: 15px; border-radius: 5px; box-shadow: var(--shadow); font-weight: 500; }
-        #education .edu-item { background: var(--white-color); padding: 20px; border-radius: 5px; box-shadow: var(--shadow); }
-        #education .edu-item h3 { margin: 0 0 5px 0; }
-        #education .edu-item .edu-details { font-weight: bold; color: var(--gray-color); }
-        #education .edu-item p { margin: 0; }
-        #contact { text-align: center; }
-        .contact-content p { font-size: 1.2rem; margin-bottom: 30px; }
-        .email-links { margin-bottom: 40px; }
-        .email-links a { margin: 0 15px; }
-        .resume-button { display: inline-block; background-color: var(--secondary-color); color: var(--white-color); padding: 15px 30px; border-radius: 5px; font-size: 1.1rem; font-weight: bold; transition: background-color 0.3s ease, transform 0.3s ease; box-shadow: 0 4px 6px rgba(0, 123, 255, 0.2); }
-        .resume-button:hover { background-color: var(--primary-color); transform: translateY(-2px); box-shadow: 0 6px 8px rgba(0, 123, 255, 0.3); color: var(--white-color); }
-        footer { text-align: center; padding: 20px; background: var(--white-color); border-top: 1px solid var(--border-color); }
+        .container { max-width: 1020px; margin: 0 auto; padding: 0 24px; }
+        a { color: var(--primary); text-decoration: none; transition: color 0.2s ease; }
+        a:hover { color: var(--primary-dark); }
 
-        /* 新增: 语言切换按钮样式 */
+        /* Navbar */
+        .navbar {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 62px;
+        }
+        .logo { font-size: 1.15rem; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; }
+        .logo span { color: var(--primary); }
+        .nav-links { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: 22px; }
+        .nav-links a { font-size: 0.93rem; font-weight: 500; color: var(--muted); }
+        .nav-links a:hover { color: var(--primary); }
         #lang-switcher {
             cursor: pointer;
-            font-weight: bold;
-            padding: 5px 10px;
-            border: 1px solid var(--secondary-color);
-            border-radius: 5px;
-            color: var(--secondary-color);
-            transition: background-color 0.3s, color 0.3s;
+            font-weight: 600;
+            font-size: 0.84rem;
+            padding: 5px 12px;
+            border: 1px solid var(--primary);
+            border-radius: 999px;
+            color: var(--primary);
+            background: transparent;
+            transition: all 0.2s ease;
         }
-        #lang-switcher:hover {
-            background-color: var(--secondary-color);
-            color: var(--white-color);
+        #lang-switcher:hover { background: var(--primary); color: #fff; }
+
+        /* Hero */
+        #hero {
+            background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+            border-bottom: 1px solid var(--border);
+            padding: 72px 0 64px;
+        }
+        .hero-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 48px;
+        }
+        .hero-text { flex: 1; }
+        .hero-badge {
+            display: inline-block;
+            background: var(--pill-bg);
+            color: var(--pill-ink);
+            border: 1px solid #bfdbfe;
+            font-size: 0.82rem;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 999px;
+            margin-bottom: 14px;
+        }
+        .hero-text h1 {
+            font-size: 2.55rem;
+            line-height: 1.2;
+            margin: 0 0 12px;
+            color: var(--ink);
+            letter-spacing: -0.025em;
+        }
+        .hero-text .subtitle {
+            font-size: 1.08rem;
+            color: var(--muted);
+            margin: 0 0 18px;
+        }
+        .hero-intro {
+            color: #334155;
+            font-size: 0.99rem;
+            margin: 0 0 24px;
+        }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 9px 18px;
+            border-radius: 8px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+        .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 4px 12px rgba(29, 78, 216, 0.22); }
+        .btn-primary:hover { background: var(--primary-dark); color: #fff; transform: translateY(-1px); }
+        .btn-outline { background: #fff; color: var(--ink); border: 1px solid var(--border); }
+        .btn-outline:hover { border-color: var(--primary); color: var(--primary); transform: translateY(-1px); }
+
+        .hero-photo {
+            width: 190px;
+            height: 190px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #fff;
+            box-shadow: 0 10px 28px rgba(15, 23, 42, 0.14);
+            flex-shrink: 0;
         }
 
-        @media (max-width: 768px) {
-            .hero-content { flex-direction: column; text-align: center; }
-            .hero-text { text-align: center; }
-            .skills-education-grid { grid-template-columns: 1fr; }
-            .navbar .container { flex-direction: column; }
-            .navbar .nav-links { margin-top: 10px; }
+        /* Sections */
+        section { padding: 56px 0; }
+        .section-head { margin-bottom: 30px; }
+        .section-head h2 {
+            font-size: 1.65rem;
+            margin: 0 0 8px;
+            color: var(--ink);
+            letter-spacing: -0.02em;
+            display: inline-block;
+            position: relative;
+            padding-bottom: 8px;
+        }
+        .section-head h2::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 44px;
+            height: 3px;
+            border-radius: 2px;
+            background: var(--primary);
+        }
+        .section-sub { color: var(--muted); font-size: 0.95rem; margin: 0; }
+
+        /* Interest pills */
+        .interest-pills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+        .interest-pill {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-left: 3px solid var(--primary);
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--ink);
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+        }
+
+        /* Cards & Grids */
+        .research-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 22px; }
+        .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 22px; }
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: var(--shadow);
+            transition: transform 0.22s ease, box-shadow 0.22s ease;
+            display: flex;
+            flex-direction: column;
+        }
+        .card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
+        .card-kicker {
+            font-size: 0.76rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--accent);
+            margin-bottom: 6px;
+        }
+        .card h3 { font-size: 1.12rem; margin: 0 0 10px; color: var(--ink); }
+        .card p { flex-grow: 1; font-size: 0.93rem; color: var(--muted); margin: 0 0 16px; }
+        .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+        .tag {
+            background: #f1f5f9;
+            color: #334155;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 500;
+        }
+        .card-status {
+            font-size: 0.83rem;
+            font-weight: 600;
+            color: var(--primary-dark);
+            background: var(--pill-bg);
+            padding: 4px 10px;
+            border-radius: 6px;
+            align-self: flex-start;
+        }
+        .card-link { font-size: 0.9rem; font-weight: 600; }
+
+        /* Skills & Education */
+        .two-col { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 32px; align-items: start; }
+        .skill-group { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px 22px; margin-bottom: 14px; box-shadow: var(--shadow); }
+        .skill-group h4 { margin: 0 0 8px; font-size: 0.95rem; color: var(--primary-dark); }
+        .skill-group p { margin: 0; font-size: 0.91rem; color: var(--muted); }
+        .edu-card { background: var(--card); border: 1px solid var(--border); border-left: 4px solid var(--primary); border-radius: 12px; padding: 24px; box-shadow: var(--shadow); }
+        .edu-card h3 { margin: 0 0 6px; font-size: 1.15rem; color: var(--ink); }
+        .edu-meta { font-weight: 600; color: var(--primary); font-size: 0.93rem; margin: 0 0 6px; }
+        .edu-time { font-size: 0.88rem; color: var(--muted); margin: 0 0 12px; }
+        .edu-note { font-size: 0.9rem; color: #334155; margin: 0; }
+
+        /* Contact */
+        #contact { background: #fff; border-top: 1px solid var(--border); }
+        .contact-box { text-align: center; max-width: 680px; margin: 0 auto; }
+        .contact-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; margin: 22px 0 28px; }
+
+        footer {
+            text-align: center;
+            padding: 24px;
+            color: var(--muted);
+            font-size: 0.86rem;
+            background: var(--bg);
+            border-top: 1px solid var(--border);
+        }
+
+        @media (max-width: 780px) {
+            .hero-content { flex-direction: column-reverse; text-align: center; gap: 28px; }
+            .hero-actions { justify-content: center; }
+            .hero-text h1 { font-size: 2.05rem; }
+            .two-col { grid-template-columns: 1fr; }
+            .navbar .container { flex-direction: column; height: auto; padding: 12px 16px; gap: 10px; }
+            .nav-links { flex-wrap: wrap; justify-content: center; gap: 14px; }
         }
     </style>
 </head>
@@ -98,174 +253,229 @@
 
     <nav class="navbar">
         <div class="container">
-            <a href="#" class="logo">Hongnan Lin</a>
+            <a href="#" class="logo">Hongnan <span>Lin</span></a>
             <ul class="nav-links">
-                <li><a href="#about" data-zh="关于我" data-en="About">关于我</a></li>
-                <li><a href="#projects" data-zh="项目经历" data-en="Projects">项目经历</a></li>
-                <li><a href="#skills" data-zh="专业技能" data-en="Skills">专业技能</a></li>
+                <li><a href="#research" data-zh="研究方向" data-en="Research">研究方向</a></li>
+                <li><a href="#projects" data-zh="开源项目" data-en="Projects">开源项目</a></li>
+                <li><a href="#skills" data-zh="技能与背景" data-en="Skills &amp; Edu">技能与背景</a></li>
                 <li><a href="#contact" data-zh="联系我" data-en="Contact">联系我</a></li>
-                <li><a href="#" id="lang-switcher" data-zh="English" data-en="中文">English</a></li>
+                <li><button id="lang-switcher" data-zh="English" data-en="中文">English</button></li>
             </ul>
         </div>
     </nav>
 
-    <section id="hero">
+    <header id="hero">
         <div class="container">
             <div class="hero-content">
                 <div class="hero-text">
-                    <h1>林泓楠 (Hongnan Lin)</h1>
-                    <p class="subtitle" 
-                       data-zh="华南理工大学计算机拔尖班学生 | 对多智能体、3D视觉和视频理解充满热情的开发者"
-                       data-en="Student in Computer Science Top-notch Program at SCUT | Passionate Developer in Multi-Agent Systems, 3D Vision & Video Understanding">
-                       华南理工大学计算机拔尖班学生 | 对多智能体、3D视觉和视频理解充满热情的开发者
+                    <span class="hero-badge"
+                          data-zh="华南理工大学 · 计算机科学拔尖基地班（2024级）"
+                          data-en="CS Top-notch Program · SCUT (Class of 2028)">
+                        华南理工大学 · 计算机科学拔尖基地班（2024级）
+                    </span>
+                    <h1>林泓楠 <span style="font-weight:500;color:#475569;font-size:0.62em;">(Hongnan Lin)</span></h1>
+                    <p class="subtitle"
+                       data-zh="本科生研究员 · 聚焦多模态大模型（MLLM）、视频时序定位、空间音频感知与自主科研智能体"
+                       data-en="Undergraduate Researcher · Multimodal LLMs, Video Temporal Grounding, Spatial Audio &amp; Autonomous Research Agents">
+                        本科生研究员 · 聚焦多模态大模型（MLLM）、视频时序定位、空间音频感知与自主科研智能体
                     </p>
-                    <p data-zh="你好！欢迎来到我的个人主页。在这里，你将看到我的项目、学习经历和技术思考。"
-                       data-en="Hello! Welcome to my personal homepage. Here you will find my projects, academic journey, and technical thoughts.">
-                       你好！欢迎来到我的个人主页。在这里，你将看到我的项目、学习经历和技术思考。
+                    <p class="hero-intro"
+                       data-zh="我目前就读于华南理工大学计算机科学与工程学院计算机科学拔尖基地班。我的研究围绕冻结多模态大模型的内部注意力机制、视频时序定位（VTG）、双耳声源空间定位以及多智能体自动化科研基础设施展开，致力于构建机理清晰、可复现且计算高效的智能系统。"
+                       data-en="I am an undergraduate student in the Computer Science Top-notch Program at South China University of Technology (SCUT). My research focuses on internal attention mechanisms of frozen Multimodal LLMs, Video Temporal Grounding, binaural sound localization, and multi-agent infrastructure for reproducible scientific discovery.">
+                        我目前就读于华南理工大学计算机科学与工程学院计算机科学拔尖基地班。我的研究围绕冻结多模态大模型的内部注意力机制、视频时序定位（VTG）、双耳声源空间定位以及多智能体自动化科研基础设施展开，致力于构建机理清晰、可复现且计算高效的智能系统。
                     </p>
-                    <div class="hero-links">
-                        <a href="https://github.com/LinLoveZyt" target="_blank">GitHub</a>
-                        <a href="mailto:hongnanlin390@gmail.com">Email</a>
+                    <div class="hero-actions">
+                        <a href="https://github.com/HongnanLin" target="_blank" class="btn btn-primary">GitHub (@HongnanLin)</a>
+                        <a href="resume.pdf" target="_blank" class="btn btn-outline" data-zh="下载简历 (PDF)" data-en="Download CV (PDF)">下载简历 (PDF)</a>
+                        <a href="mailto:hongnanlin390@gmail.com" class="btn btn-outline" data-zh="发送邮件" data-en="Email Me">发送邮件</a>
                     </div>
                 </div>
-                <img src="profile.jpg" alt="林泓楠个人照片" class="hero-photo">
+                <img src="profile.jpg" alt="Hongnan Lin" class="hero-photo">
+            </div>
+        </div>
+    </header>
+
+    <section id="research">
+        <div class="container">
+            <div class="section-head">
+                <h2 data-zh="研究方向与进展" data-en="Research Focus">研究方向与进展</h2>
+                <p class="section-sub"
+                   data-zh="注重从机制分析与因果干预出发设计轻量、高效、可验证的方法（在审匿名稿件暂不公开具体论文题目）。"
+                   data-en="Mechanistic analysis, causal counterfactual verification, and efficient model design (specific anonymous under-review titles omitted to respect double-blind policies).">
+                    注重从机制分析与因果干预出发设计轻量、高效、可验证的方法（在审匿名稿件暂不公开具体论文题目）。
+                </p>
+                <div class="interest-pills">
+                    <span class="interest-pill" data-zh="多模态大模型与视频时序定位" data-en="Video-MLLMs &amp; Temporal Grounding">多模态大模型与视频时序定位</span>
+                    <span class="interest-pill" data-zh="注意力机制与高效推理 / KV-Cache" data-en="Attention Probing &amp; KV-Cache Efficiency">注意力机制与高效推理 / KV-Cache</span>
+                    <span class="interest-pill" data-zh="双耳声源空间定位" data-en="Binaural Sound Localization">双耳声源空间定位</span>
+                    <span class="interest-pill" data-zh="多智能体自主科研系统" data-en="Autonomous Research Agents">多智能体自主科研系统</span>
+                </div>
+            </div>
+
+            <div class="research-grid">
+                <div class="card">
+                    <span class="card-kicker" data-zh="多模态与视频理解" data-en="Multimodal &amp; Video">多模态与视频理解</span>
+                    <h3 data-zh="冻结 MLLM 注意力探针与免训练视频定位" data-en="Attention Probing &amp; Training-Free Video Grounding">冻结 MLLM 注意力探针与免训练视频定位</h3>
+                    <p data-zh="深入分析因果自回归视频大模型在视频优先服务下的因果掩码不对称性与残差信号淹没机理，探索端到端全头单纯形注意力读取与免微调时序定位范式，在不更新十亿级骨干权重且保留视频 KV-Cache 复用的前提下显著提升长短视频定位精度。"
+                       data-en="Investigating causal-mask asymmetry and residual entanglement in frozen video-MLLMs, designing end-to-end all-head attention probing and training-free temporal grounding paradigms that preserve video KV-cache reuse with zero backbone fine-tuning.">
+                        深入分析因果自回归视频大模型在视频优先服务下的因果掩码不对称性与残差信号淹没机理，探索端到端全头单纯形注意力读取与免微调时序定位范式，在不更新十亿级骨干权重且保留视频 KV-Cache 复用的前提下显著提升长短视频定位精度。
+                    </p>
+                    <span class="card-status" data-zh="顶会/期刊论文在审与撰稿中" data-en="Manuscripts Under Review &amp; In Preparation">顶会/期刊论文在审与撰稿中</span>
+                </div>
+
+                <div class="card">
+                    <span class="card-kicker" data-zh="空间音频感知" data-en="Spatial Audio">空间音频感知</span>
+                    <h3 data-zh="高效双耳声源定位与多声源空间感知" data-en="Binaural Sound Localization &amp; Acoustic Sensing">高效双耳声源定位与多声源空间感知</h3>
+                    <p data-zh="研究因子化训练缓存与静态/动态双耳声学表征，面向低延迟、高精度空间声源定位与复杂多声源感知场景建立严谨的实验基准与泛化评估流程。"
+                       data-en="Developing factorized training caches and spatial acoustic representations for accurate, low-latency binaural sound localization and multi-source spatial audio perception.">
+                        研究因子化训练缓存与静态/动态双耳声学表征，面向低延迟、高精度空间声源定位与复杂多声源感知场景建立严谨的实验基准与泛化评估流程。
+                    </p>
+                    <span class="card-status" data-zh="音频领域 IEEE 期刊论文在审" data-en="Manuscript Submitted to IEEE Audio Venue">音频领域 IEEE 期刊论文在审</span>
+                </div>
+
+                <div class="card">
+                    <span class="card-kicker" data-zh="科研智能体系统" data-en="AI for Research">科研智能体系统</span>
+                    <h3 data-zh="Research Atlas：多智能体统一科研基础设施" data-en="Research Atlas: Multi-Agent Research Platform">Research Atlas：多智能体统一科研基础设施</h3>
+                    <p data-zh="设计并搭建面向高严谨度实验科研的多智能体协同平台，集成论文知识库、实验全生命周期账本、加密封存评测防泄漏闸门、长训练自动监控与跨模型盲审把关。"
+                       data-en="Designed and built a unified multi-agent research engineering platform integrating local paper knowledge bases, experiment provenance ledgers, cryptographic anti-leakage evaluation gates, and automated cross-model design review.">
+                        设计并搭建面向高严谨度实验科研的多智能体协同平台，集成论文知识库、实验全生命周期账本、加密封存评测防泄漏闸门、长训练自动监控与跨模型盲审把关。
+                    </p>
+                    <span class="card-status" data-zh="实验室主力自研平台 · 持续演进" data-en="Active Lab Research Platform">实验室主力自研平台 · 持续演进</span>
+                </div>
             </div>
         </div>
     </section>
 
-    <section id="about">
+    <section id="projects" style="background:#fff; border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
         <div class="container">
-            <h2 data-zh="关于我" data-en="About Me">关于我</h2>
-            <p data-zh="我叫林泓楠，是华南理工大学（SCUT）计算机科学拔尖班的一名大一（准大二）学生。从小我就对计算机科学抱有浓厚的兴趣，对我而言，能够通过代码和技术将想象中的创意变为现实，是一件极具幸福感和成就感的事情。在学术探索中，我曾跟随实验室师兄学习三维重建（如NeRFs和3DGS）与视频理解（如DETR类模型和近期的LVLM方法），并独立完成过多个多智能体相关的小项目。"
-               data-en="My name is Hongnan Lin, a first-year (soon to be sophomore) student in the Computer Science Top-notch Program at South China University of Technology (SCUT). I have always been passionate about computer science. For me, turning creative ideas into reality through code and technology is a source of great happiness and fulfillment. In my academic exploration, I have followed senior students in the lab to study 3D reconstruction (like NeRFs and 3DGS) and video understanding (like DETR-based models and recent LVLM methods). I have also independently completed several small projects related to multi-agent systems.">
-               我叫林泓楠，是华南理工大学（SCUT）计算机科学拔尖班的一名大一（准大二）学生。从小我就对计算机科学抱有浓厚的兴趣，对我而言，能够通过代码和技术将想象中的创意变为现实，是一件极具幸福感和成就感的事情。在学术探索中，我曾跟随实验室师兄学习三维重建（如NeRFs和3DGS）与视频理解（如DETR类模型和近期的LVLM方法），并独立完成过多个多智能体相关的小项目。
-            </p>
-        </div>
-    </section>
-
-    <section id="projects">
-        <div class="container">
-            <h2 data-zh="项目经历" data-en="Projects">项目经历</h2>
+            <div class="section-head">
+                <h2 data-zh="代表性开源与工程项目" data-en="Selected Open-Source Projects">代表性开源与工程项目</h2>
+                <p class="section-sub"
+                   data-zh="公开代码仓库均已迁移至新账号 @HongnanLin。"
+                   data-en="Public repositories hosted under @HongnanLin.">
+                    公开代码仓库均已迁移至新账号 @HongnanLin。
+                </p>
+            </div>
             <div class="projects-grid">
-                <div class="project-card">
+                <div class="card">
                     <h3>Auto_Arxiv</h3>
-                    <p data-zh="一个多智能体科研助手，旨在帮助研究人员自动追踪、总结和归类最新的、个性化的高质量arXiv论文，并能自动生成调研报告。项目还能在本地构建知识库，辅助科研问答。"
-                       data-en="A multi-agent research assistant designed to help researchers automatically track, summarize, and classify the latest high-quality personalized papers from arXiv. It can also generate research reports and build a local knowledge base to assist with research-related Q&A.">
-                       一个多智能体科研助手，旨在帮助研究人员自动追踪、总结和归类最新的、个性化的高质量arXiv论文，并能自动生成调研报告。项目还能在本地构建知识库，辅助科研问答。
+                    <p data-zh="多智能体科研文献助手，支持个性化 arXiv 论文追踪、自动精读总结、领域调研报告生成以及本地知识库检索问答。"
+                       data-en="A multi-agent research assistant for automated arXiv paper tracking, structured summarization, literature survey generation, and local RAG-based Q&amp;A.">
+                        多智能体科研文献助手，支持个性化 arXiv 论文追踪、自动精读总结、领域调研报告生成以及本地知识库检索问答。
                     </p>
-                    <div class="project-tags">
+                    <div class="tags">
                         <span class="tag">Python</span>
                         <span class="tag">Multi-Agent</span>
                         <span class="tag">LangChain</span>
-                        <span class="tag">Ollama</span>
+                        <span class="tag">RAG</span>
                     </div>
-                    <div class="project-links">
-                        <a href="https://github.com/LinLoveZyt/auto_arxiv" target="_blank" data-zh="查看源码 &rarr;" data-en="View Source &rarr;">查看源码 &rarr;</a>
-                    </div>
+                    <a class="card-link" href="https://github.com/HongnanLin/auto_arxiv" target="_blank" data-zh="查看源码 →" data-en="View Source →">查看源码 →</a>
                 </div>
 
-                <div class="project-card">
-                    <h3>Study_Chicken</h3>
-                    <p data-zh="一个在线学习番茄钟项目。它利用基于图像感知的深度学习算法，通过摄像头实时判断用户的学习专注度，为用户提供专注度分析反馈。"
-                       data-en="An online Pomodoro timer project. It utilizes deep learning algorithms based on image perception to determine the user's study focus in real-time through the camera, providing feedback on concentration levels.">
-                       一个在线学习番茄钟项目。它利用基于图像感知的深度学习算法，通过摄像头实时判断用户的学习专注度，为用户提供专注度分析反馈。
+                <div class="card">
+                    <h3>Auto-Programmer</h3>
+                    <p data-zh="端到端 AI 自主软件开发框架：从需求澄清、架构设计、模块编码到自动化测试与调试形成闭环，将自然语言想法转化为可运行工程。"
+                       data-en="An end-to-end AI software engineering tool automating requirement clarification, planning, coding, testing, and iterative debugging from an initial idea.">
+                        端到端 AI 自主软件开发框架：从需求澄清、架构设计、模块编码到自动化测试与调试形成闭环，将自然语言想法转化为可运行工程。
                     </p>
-                    <div class="project-tags">
+                    <div class="tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">LLM Agents</span>
+                        <span class="tag">Code Generation</span>
+                    </div>
+                    <a class="card-link" href="https://github.com/HongnanLin/Auto-Programmer" target="_blank" data-zh="查看源码 →" data-en="View Source →">查看源码 →</a>
+                </div>
+
+                <div class="card">
+                    <h3>Study_System</h3>
+                    <p data-zh="结合视觉深度学习（ResNet50）的智能学习专注度感知与番茄钟系统，通过实时状态分析提供专注度反馈与学习统计。"
+                       data-en="A computer-vision-powered study focus monitor and smart Pomodoro system leveraging ResNet50 for real-time concentration analytics.">
+                        结合视觉深度学习（ResNet50）的智能学习专注度感知与番茄钟系统，通过实时状态分析提供专注度反馈与学习统计。
+                    </p>
+                    <div class="tags">
                         <span class="tag">Python</span>
                         <span class="tag">Deep Learning</span>
                         <span class="tag">ResNet50</span>
-                        <span class="tag">Computer Vision</span>
+                        <span class="tag">CV</span>
                     </div>
-                    <div class="project-links">
-                        <a href="#" target="_blank" data-zh="项目开发中" data-en="In Development">项目开发中</a>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <h3>MathSolver</h3>
-                    <p data-zh="一个侵入式触发的、基于Python工具增强的多智能体数学解答项目。通过智能体的协作，解决复杂的数学问题。（注：项目正在参加比赛，细节暂不公开。）"
-                       data-en="An invasively-triggered, Python tool-enhanced multi-agent project for solving mathematical problems through agent collaboration. (Note: Project details are temporarily confidential due to a competition.)">
-                       一个侵入式触发的、基于Python工具增强的多智能体数学解答项目。通过智能体的协作，解决复杂的数学问题。（注：项目正在参加比赛，细节暂不公开。）
-                    </p>
-                    <div class="project-tags">
-                        <span class="tag">Python</span>
-                        <span class="tag">Multi-Agent</span>
-                        <span class="tag">Tool Enhancement</span>
-                        <span class="tag">Competition</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="#" target="_blank" data-zh="敬请期待" data-en="Coming Soon">敬请期待</a>
-                    </div>
-                </div>
-                
-                <div class="project-card">
-                    <h3>Auto_Programmer</h3>
-                    <p data-zh="一个旨在通过AI模型自动完成Python项目代码的探索性项目。目前该项目仍在早期开发阶段。"
-                       data-en="An exploratory project aiming to automatically complete Python project code using AI models. This project is currently in the early stages of development.">
-                       一个旨在通过AI模型自动完成Python项目代码的探索性项目。目前该项目仍在早期开发阶段。
-                    </p>
-                    <div class="project-tags">
-                        <span class="tag">Python</span>
-                        <span class="tag">AI Model</span>
-                        <span class="tag">Code Generation</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="#" target="_blank" data-zh="项目开发中" data-en="In Development">项目开发中</a>
-                    </div>
+                    <a class="card-link" href="https://github.com/HongnanLin/study_system" target="_blank" data-zh="查看源码 →" data-en="View Source →">查看源码 →</a>
                 </div>
             </div>
         </div>
     </section>
 
     <section id="skills">
-        <div class="container skills-education-grid">
-            <div id="skills-section">
-                <h2 data-zh="专业技能" data-en="Skills">专业技能</h2>
-                <ul class="skills-list">
-                    <li>Python (PyTorch, LangChain)</li>
-                    <li>C++</li>
-                    <li>Kotlin</li>
-                    <li>Docker</li>
-                    <li>Git & GitHub</li>
-                    <li data-zh="多智能体系统设计" data-en="Multi-Agent System Design">多智能体系统设计</li>
-                    <li data-zh="基础深度学习与计算机视觉" data-en="Basic Deep Learning & Computer Vision">基础深度学习与计算机视觉</li>
-                </ul>
-            </div>
-            <div id="education">
-                <h2 data-zh="教育背景" data-en="Education">教育背景</h2>
-                <div class="edu-item">
-                    <h3 data-zh="华南理工大学 (SCUT)" data-en="South China University of Technology (SCUT)">华南理工大学 (SCUT)</h3>
-                    <p class="edu-details" 
-                       data-zh="计算机科学与工程学院 | 计算机科学拔尖基地班"
-                       data-en="School of Computer Science and Engineering | Computer Science Top-notch Program">
-                       计算机科学与工程学院 | 计算机科学拔尖基地班
+        <div class="container two-col">
+            <div>
+                <div class="section-head">
+                    <h2 data-zh="专业技能" data-en="Technical Skills">专业技能</h2>
+                </div>
+                <div class="skill-group">
+                    <h4 data-zh="编程语言与深度学习框架" data-en="Languages &amp; ML Stack">编程语言与深度学习框架</h4>
+                    <p>Python (PyTorch, HuggingFace Transformers, NumPy, SciPy), C++, Kotlin, LaTeX, Typst</p>
+                </div>
+                <div class="skill-group">
+                    <h4 data-zh="核心研究领域" data-en="Research Domains">核心研究领域</h4>
+                    <p data-zh="多模态大语言模型（Qwen-VL 系列）、视频时序定位（VTG / DETR / Attention Probing）、KV-Cache 推理优化、双耳空间音频定位、三维重建基础（NeRF / 3DGS）"
+                       data-en="Multimodal LLMs (Qwen-VL family), Video Temporal Grounding (DETR &amp; Attention Probing), KV-Cache &amp; Inference Optimization, Binaural Sound Localization, 3D Vision fundamentals (NeRF / 3DGS)">
+                        多模态大语言模型（Qwen-VL 系列）、视频时序定位（VTG / DETR / Attention Probing）、KV-Cache 推理优化、双耳空间音频定位、三维重建基础（NeRF / 3DGS）
                     </p>
-                    <p data-zh="2024年 - 至今" data-en="2024 - Present">2024年 - 至今</p>
+                </div>
+                <div class="skill-group">
+                    <h4 data-zh="工程与科研基础设施" data-en="Systems &amp; Infrastructure">工程与科研基础设施</h4>
+                    <p data-zh="Linux / CUDA 多卡训练与性能剖析、Docker、Git/GitHub、LangChain 与多智能体编排、可复现实验闸门与统计检验"
+                       data-en="Linux / CUDA multi-GPU training &amp; profiling, Docker, Git/GitHub, Multi-Agent orchestration, Reproducible experiment auditing &amp; bootstrap statistics">
+                        Linux / CUDA 多卡训练与性能剖析、Docker、Git/GitHub、LangChain 与多智能体编排、可复现实验闸门与统计检验
+                    </p>
+                </div>
+            </div>
+
+            <div>
+                <div class="section-head">
+                    <h2 data-zh="教育背景" data-en="Education">教育背景</h2>
+                </div>
+                <div class="edu-card">
+                    <h3 data-zh="华南理工大学 (SCUT)" data-en="South China University of Technology (SCUT)">华南理工大学 (SCUT)</h3>
+                    <p class="edu-meta"
+                       data-zh="计算机科学与工程学院 · 计算机科学拔尖基地班"
+                       data-en="School of Computer Science and Engineering · Computer Science Top-notch Program">
+                        计算机科学与工程学院 · 计算机科学拔尖基地班
+                    </p>
+                    <p class="edu-time" data-zh="2024年9月 – 至今（预计 2028 年本科毕业）" data-en="Sep 2024 – Present (B.Eng. Expected 2028)">
+                        2024年9月 – 至今（预计 2028 年本科毕业）
+                    </p>
+                    <p class="edu-note"
+                       data-zh="长期参与实验室科研训练，研究覆盖多模态视频理解、大模型高效推理、空间音频感知与自主科研智能体系统。"
+                       data-en="Actively engaged in undergraduate laboratory research spanning multimodal video understanding, efficient MLLM inference, spatial audio perception, and autonomous research agent infrastructure.">
+                        长期参与实验室科研训练，研究覆盖多模态视频理解、大模型高效推理、空间音频感知与自主科研智能体系统。
+                    </p>
                 </div>
             </div>
         </div>
     </section>
 
-    <section id="contact" style="background: var(--white-color);">
-        <div class="container">
-            <h2 data-zh="联系我" data-en="Contact Me">联系我</h2>
-            <div class="contact-content">
-                <p data-zh="我非常乐于交流与合作，欢迎通过以下方式与我取得联系。"
-                   data-en="I am open to communication and collaboration. Feel free to contact me through the following channels.">
-                   我非常乐于交流与合作，欢迎通过以下方式与我取得联系。
-                </p>
-                <div class="email-links">
-                    <a href="mailto:hongnanlin390@gmail.com" data-zh="个人邮箱 (Gmail)" data-en="Personal Email (Gmail)">个人邮箱 (Gmail)</a>
-                    <a href="mailto:202430580649@mail.scut.edu.cn" data-zh="学校邮箱 (SCUT)" data-en="University Email (SCUT)">学校邮箱 (SCUT)</a>
-                </div>
-                <a href="resume.pdf" class="resume-button" target="_blank" data-zh="下载我的简历" data-en="Download My Resume">下载我的简历</a>
+    <section id="contact">
+        <div class="container contact-box">
+            <div class="section-head" style="text-align:center;">
+                <h2 data-zh="联系与交流" data-en="Contact">联系与交流</h2>
             </div>
+            <p style="color:var(--muted); margin:0;"
+               data-zh="非常欢迎就多模态大模型、视频理解、高效推理与科研智能体等话题交流合作。"
+               data-en="Always happy to connect and collaborate on Multimodal LLMs, Video Understanding, Efficient Inference, and AI Research Agents.">
+                非常欢迎就多模态大模型、视频理解、高效推理与科研智能体等话题交流合作。
+            </p>
+            <div class="contact-links">
+                <a class="btn btn-outline" href="mailto:hongnanlin390@gmail.com">hongnanlin390@gmail.com</a>
+                <a class="btn btn-outline" href="mailto:202430580649@mail.scut.edu.cn">202430580649@mail.scut.edu.cn</a>
+                <a class="btn btn-outline" href="https://github.com/HongnanLin" target="_blank">github.com/HongnanLin</a>
+            </div>
+            <a href="resume.pdf" class="btn btn-primary" target="_blank" data-zh="下载最新简历 (PDF)" data-en="Download Latest CV (PDF)">下载最新简历 (PDF)</a>
         </div>
     </section>
 
     <footer>
         <div class="container">
-            <p>&copy; 2025 林泓楠 (Hongnan Lin). All Rights Reserved.</p>
+            <p>&copy; 2026 林泓楠 (Hongnan Lin) · <a href="https://hongnanlin.github.io/">hongnanlin.github.io</a></p>
         </div>
     </footer>
 
@@ -273,31 +483,26 @@
         document.addEventListener('DOMContentLoaded', () => {
             const langSwitcher = document.getElementById('lang-switcher');
             const translatableElements = document.querySelectorAll('[data-zh]');
-            
-            let currentLang = 'zh'; // 默认语言为中文
+            let currentLang = 'zh';
 
             function translatePage(lang) {
                 translatableElements.forEach(el => {
                     const text = el.dataset[lang];
                     if (text) {
-                        // 如果是输入或按钮，设置 value
-                        if (el.tagName === 'INPUT' || el.tagName === 'BUTTON') {
+                        if (el.tagName === 'INPUT') {
                             el.value = text;
                         } else {
-                            // 否则设置 innerHTML 或 innerText
                             el.innerHTML = text;
                         }
                     }
                 });
-                // 更新页面标题
-                document.title = document.querySelector('title').dataset[lang];
-                // 更新HTML lang属性
+                const titleEl = document.querySelector('title');
+                if (titleEl && titleEl.dataset[lang]) document.title = titleEl.dataset[lang];
                 document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
             }
 
             langSwitcher.addEventListener('click', (e) => {
                 e.preventDefault();
-                // 切换语言
                 currentLang = currentLang === 'zh' ? 'en' : 'zh';
                 translatePage(currentLang);
             });
